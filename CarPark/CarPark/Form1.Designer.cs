@@ -41,6 +41,9 @@
             this.labelDetails = new System.Windows.Forms.Label();
             this.labelPower = new System.Windows.Forms.Label();
             this.numericEnginePower = new System.Windows.Forms.NumericUpDown();
+            this.buttonCreateFleet = new System.Windows.Forms.Button();
+            this.labellFleetName = new System.Windows.Forms.Label();
+            this.textBoxFleetName = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericMaxSpeed)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericEnginePower)).BeginInit();
             this.SuspendLayout();
@@ -153,7 +156,7 @@
             // 
             this.labelDetails.AutoSize = true;
             this.labelDetails.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.labelDetails.Location = new System.Drawing.Point(367, 258);
+            this.labelDetails.Location = new System.Drawing.Point(433, 339);
             this.labelDetails.Name = "labelDetails";
             this.labelDetails.Size = new System.Drawing.Size(37, 15);
             this.labelDetails.TabIndex = 10;
@@ -175,11 +178,42 @@
             this.numericEnginePower.Size = new System.Drawing.Size(120, 20);
             this.numericEnginePower.TabIndex = 12;
             // 
+            // buttonCreateFleet
+            // 
+            this.buttonCreateFleet.Location = new System.Drawing.Point(604, 261);
+            this.buttonCreateFleet.Name = "buttonCreateFleet";
+            this.buttonCreateFleet.Size = new System.Drawing.Size(157, 23);
+            this.buttonCreateFleet.TabIndex = 13;
+            this.buttonCreateFleet.Text = "Создать автопарк";
+            this.buttonCreateFleet.UseVisualStyleBackColor = true;
+            this.buttonCreateFleet.Click += new System.EventHandler(this.buttonCreateFleet_Click);
+            // 
+            // labellFleetName
+            // 
+            this.labellFleetName.AutoSize = true;
+            this.labellFleetName.Location = new System.Drawing.Point(506, 227);
+            this.labellFleetName.Name = "labellFleetName";
+            this.labellFleetName.Size = new System.Drawing.Size(116, 13);
+            this.labellFleetName.TabIndex = 14;
+            this.labellFleetName.Text = "Название автопарка:";
+            // 
+            // textBoxFleetName
+            // 
+            this.textBoxFleetName.Location = new System.Drawing.Point(628, 220);
+            this.textBoxFleetName.Name = "textBoxFleetName";
+            this.textBoxFleetName.Size = new System.Drawing.Size(100, 20);
+            this.textBoxFleetName.TabIndex = 15;
+            this.textBoxFleetName.TabStop = false;
+            this.textBoxFleetName.Text = "Центральный";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.textBoxFleetName);
+            this.Controls.Add(this.labellFleetName);
+            this.Controls.Add(this.buttonCreateFleet);
             this.Controls.Add(this.numericEnginePower);
             this.Controls.Add(this.labelPower);
             this.Controls.Add(this.labelDetails);
@@ -218,6 +252,9 @@
         private System.Windows.Forms.Label labelDetails;
         private System.Windows.Forms.Label labelPower;
         private System.Windows.Forms.NumericUpDown numericEnginePower;
+        private System.Windows.Forms.Button buttonCreateFleet;
+        private System.Windows.Forms.Label labellFleetName;
+        private System.Windows.Forms.TextBox textBoxFleetName;
     }
 }
 
