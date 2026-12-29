@@ -44,6 +44,8 @@
             this.buttonCreateFleet = new System.Windows.Forms.Button();
             this.labellFleetName = new System.Windows.Forms.Label();
             this.textBoxFleetName = new System.Windows.Forms.TextBox();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.btnLoad = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numericMaxSpeed)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericEnginePower)).BeginInit();
             this.SuspendLayout();
@@ -156,7 +158,7 @@
             // 
             this.labelDetails.AutoSize = true;
             this.labelDetails.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.labelDetails.Location = new System.Drawing.Point(433, 339);
+            this.labelDetails.Location = new System.Drawing.Point(433, 293);
             this.labelDetails.Name = "labelDetails";
             this.labelDetails.Size = new System.Drawing.Size(37, 15);
             this.labelDetails.TabIndex = 10;
@@ -206,11 +208,34 @@
             this.textBoxFleetName.TabStop = false;
             this.textBoxFleetName.Text = "Центральный";
             // 
+            // btnSave
+            // 
+            this.btnSave.AutoSize = true;
+            this.btnSave.Location = new System.Drawing.Point(573, 345);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(75, 23);
+            this.btnSave.TabIndex = 16;
+            this.btnSave.Text = "Загрузить";
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // btnLoad
+            // 
+            this.btnLoad.Location = new System.Drawing.Point(392, 345);
+            this.btnLoad.Name = "btnLoad";
+            this.btnLoad.Size = new System.Drawing.Size(75, 23);
+            this.btnLoad.TabIndex = 17;
+            this.btnLoad.Text = "Сохранить";
+            this.btnLoad.UseVisualStyleBackColor = true;
+            this.btnLoad.Click += new System.EventHandler(this.btnLoad_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnLoad);
+            this.Controls.Add(this.btnSave);
             this.Controls.Add(this.textBoxFleetName);
             this.Controls.Add(this.labellFleetName);
             this.Controls.Add(this.buttonCreateFleet);
@@ -255,6 +280,8 @@
         private System.Windows.Forms.Button buttonCreateFleet;
         private System.Windows.Forms.Label labellFleetName;
         private System.Windows.Forms.TextBox textBoxFleetName;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnLoad;
     }
 }
 

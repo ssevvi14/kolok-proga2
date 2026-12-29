@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace CarPark
 {
@@ -16,7 +17,7 @@ namespace CarPark
         private readonly List<Car> cars = new List<Car>();
         public MainForm()
         {
-            InitializeComponent();           
+            InitializeComponent();
         }
 
         private void UpdateDetails()
@@ -119,6 +120,8 @@ namespace CarPark
             RefreshList();
         }
 
+
+
         private void listBoxCars_SelectedIndexChanged(object sender, EventArgs e)
         {
             UpdateDetails();
@@ -155,5 +158,67 @@ namespace CarPark
             UpdateDetails();
         }
 
+        private void btnLoad_Click(object sender, EventArgs e)
+        {
+            using (var dlg = new OpenFileDialog())
+            {
+                dlg.Filter = "Текстовый файл (*.txt)|*.txt";
+                dlg.FileName = "fleet.txt";
+                dlg.InitialDirectory = Application.StartupPath;
+
+                if (dlg.ShowDialog() != DialogResult.OK) return;
+
+                try
+                {
+                    var loaded = CarFleet.Load(dlg.FileName);
+                    if (loaded == null)
+                    {
+                        MessageBox.Show("Файл пуст.", "Внимание",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    fleet = loaded;
+                    textBoxFleetName.Text = fleet.Name;
+                    RefreshList();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка загрузки: " + ex.Message, "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (fleet == null)
+            {
+                MessageBox.Show("Сначала создайте автопарк.", "Внимание",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (var dlg = new SaveFileDialog())
+            {
+                dlg.Filter = "Текстовый файл (*.txt)|*.txt";
+                dlg.FileName = "fleet.txt";
+                dlg.InitialDirectory = Application.StartupPath;
+
+                if (dlg.ShowDialog() != DialogResult.OK) return;
+
+                try
+                {
+                    fleet.Save(dlg.FileName);
+                    MessageBox.Show("Сохранено: " + dlg.FileName, "Готово",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка сохранения: " + ex.Message, "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }
